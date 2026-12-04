@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { socketService } from "../services/socket.service";
-import { getHistoryMessages } from "../services/messageService"; // đổi theo code của bạn
 import type { MessageDTO } from "../type/type";
+import { apiService } from "../services/api.service";
 
 const mergeMessages = (a: MessageDTO[], b: MessageDTO[]) => {
   const map = new Map<string, MessageDTO>();
@@ -29,7 +29,7 @@ export const useChat = (roomId: string, active: boolean = true) => {
 
     const syncMissed = async () => {
       try {
-        const history = await getHistoryMessages(roomId);
+        const history = await apiService.getMessages(roomId);
         setMessages((prev) => mergeMessages(prev, history));
       } catch (e) {
         console.error("Tải lại tin nhắn thất bại:", e);

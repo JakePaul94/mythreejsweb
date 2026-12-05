@@ -54,13 +54,13 @@ const Chat: React.FC = () => {
     );
   }
 
-  if (!roomId) {
-    return (
-      <div className={`${fullScreen} text-slate-500`}>
-       Entering chat room...
-      </div>
-    );
-  }
+if (!roomId) {
+  return (
+    <div className={`${fullScreen} relative z-[999] text-slate-500`}>
+      Entering chat room...
+    </div>
+  );
+}
 
   return (
     <ChatScreen

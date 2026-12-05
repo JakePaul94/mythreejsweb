@@ -109,7 +109,13 @@ const App = () => {
         >
           <CanvasLoader />
           <GlobalCanvas />
-          {isLoaded && <Contents />}
+	<div
+  className={isLoaded ? "opacity-100 pointer-events-auto transition-opacity duration-200" : "opacity-0 pointer-events-none select-none"}
+  aria-hidden={!isLoaded}
+>
+  <Contents />
+</div>
+
         </div>
 
         <Routes>
